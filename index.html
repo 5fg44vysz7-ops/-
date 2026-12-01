@@ -2285,6 +2285,13 @@ function deleteFixedItem(id){
 /* =========================================================
    자동이체
    ========================================================= */
+/* 부제목: 은행(기관) · 이름만 보여 준다. 이체 날짜(t.day)는 저장·동기화에는 그대로 두고 화면에 그리지 않는다. */
+function transferSub(t){
+  return [t.bank, t.owner].map(function(v){ return String(v == null ? '' : v).trim(); })
+    .filter(function(v){ return v; })
+    .map(esc)
+    .join(' · ');
+}
 function renderTransfers(){
   var list = $('transfer-list');
   if(!list) return;
@@ -2294,7 +2301,7 @@ function renderTransfers(){
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>' +
       '</button>' +
       '<div class="ci-main"><p class="ci-title">' + esc(t.name) + '</p>' +
-      '<p class="ci-sub">' + esc(t.day) + ' · ' + esc(t.bank) + ' · ' + esc(t.owner) + '</p></div>' +
+      '<p class="ci-sub">' + transferSub(t) + '</p></div>' +
       '<span class="ci-amt">' + won(t.amount) + '</span>' +
     '</li>';
   }).join('');
